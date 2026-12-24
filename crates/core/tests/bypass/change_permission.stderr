@@ -1,0 +1,11 @@
+error[E0616]: field `grant` of struct `AuthorizedAction` is private
+ --> tests/bypass/change_permission.rs:5:13
+  |
+5 |     &action.grant.action
+  |             ^^^^^ private field
+
+error[E0594]: cannot assign to data in a `&` reference
+ --> tests/bypass/change_permission.rs:9:5
+  |
+9 |     *running.next_batch().unwrap() = other;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign

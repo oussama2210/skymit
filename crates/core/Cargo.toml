@@ -1,0 +1,19 @@
+[package]
+name = "skymitt-core"
+description = "Types, traits, the authorisation gate and the stop token"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1"
+trybuild = "1"
+
+[lints]
+workspace = true

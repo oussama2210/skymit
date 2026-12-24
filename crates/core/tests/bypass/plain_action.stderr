@@ -1,0 +1,13 @@
+error[E0308]: mismatched types
+ --> tests/bypass/plain_action.rs:5:26
+  |
+5 |     let _ = sink.execute(action);
+  |                  ------- ^^^^^^ expected `AuthorizedAction`, found `Action`
+  |                  |
+  |                  arguments to this method are incorrect
+  |
+note: method defined here
+ --> src/gate.rs
+  |
+  |     fn execute(&self, action: AuthorizedAction) -> Result<(), Self::Error>;
+  |        ^^^^^^^
