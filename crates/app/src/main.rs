@@ -9,6 +9,7 @@ mod feed;
 mod listen;
 mod mcp;
 mod overhear;
+mod run;
 mod session;
 mod snapshot;
 mod steps;
@@ -40,6 +41,9 @@ enum Command {
     Ask(ask::Args),
     /// Performs steps that you write. Uses no AI model.
     Do(steps::Args),
+    /// Does a task that you describe, with the Codex app and your ChatGPT plan,
+    /// or with Gemini Live and your Gemini key.
+    Run(run::Args),
     /// Lets an AI program such as Claude Code or Codex use the computer. It
     /// starts this command itself.
     Mcp,
@@ -73,6 +77,7 @@ fn main() -> ExitCode {
         Command::Ask(args) => ask::run(&args),
         Command::Do(args) => steps::run(&args),
         Command::Cursor(args) => cursor::run(&args),
+        Command::Run(args) => run::run(&args),
         Command::Mcp => mcp::run(),
         Command::SetKey { words } => listen::save_key(&words),
         Command::Listen => listen::run(),
