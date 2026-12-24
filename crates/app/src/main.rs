@@ -2,13 +2,20 @@
 
 mod apps;
 mod ask;
+mod blank;
 mod cursor;
 mod desk;
+mod feed;
+mod listen;
+mod mcp;
+mod overhear;
+mod session;
 mod snapshot;
 mod steps;
 mod windows_list;
 
 use std::error::Error;
+use std::ffi::OsString;
 use std::io::{self, Write as _};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -33,6 +40,20 @@ enum Command {
     Ask(ask::Args),
     /// Performs steps that you write. Uses no AI model.
     Do(steps::Args),
+    /// Lets an AI program such as Claude Code or Codex use the computer. It
+    /// starts this command itself.
+    Mcp,
+    /// Saves your key for Deepgram, which hears you for Codex, for ElevenLabs,
+    /// which speaks for Codex, or for Gemini.
+    SetKey {
+        /// deepgram, elevenlabs or gemini. Without it, deepgram.
+        // Plain words, because an error of clap would show a key that somebody
+        // wrote here.
+        #[arg(value_name = "SERVICE")]
+        words: Vec<OsString>,
+    },
+    /// Tries the microphone: shows one sentence that you say.
+    Listen,
     /// Lists the open windows that the agent could switch to.
     Windows,
     /// Plays a demo of the agent's cursor. Clicks and types nothing.
@@ -52,6 +73,9 @@ fn main() -> ExitCode {
         Command::Ask(args) => ask::run(&args),
         Command::Do(args) => steps::run(&args),
         Command::Cursor(args) => cursor::run(&args),
+        Command::Mcp => mcp::run(),
+        Command::SetKey { words } => listen::save_key(&words),
+        Command::Listen => listen::run(),
         Command::Windows => windows_list::run(),
     };
     match result {
