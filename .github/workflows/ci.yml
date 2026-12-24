@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        command:
+          - cargo fmt --all --check
+          - cargo clippy --workspace --all-targets --locked -- -D warnings
+          - cargo test --workspace --locked
+    steps:
+      - uses: actions/checkout@v7
+      - run: ${{ matrix.command }}
+
+  # What a new user does, on a Windows that has never seen this project.
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: powershell -ExecutionPolicy Bypass -File setup.ps1 -NoConnect
+
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EmbarkStudios/cargo-deny-action@v2
