@@ -1,5 +1,6 @@
 //! The skymitt command line program.
 
+mod ahead;
 mod apps;
 mod ask;
 mod blank;
@@ -10,9 +11,12 @@ mod listen;
 mod mcp;
 mod overhear;
 mod run;
+mod say;
 mod session;
 mod snapshot;
 mod steps;
+mod talk;
+mod window;
 mod windows_list;
 
 use std::error::Error;
@@ -23,12 +27,12 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 
-/// Real-time computer-use agent for Windows.
+/// Real-time computer-use agent for Windows. Without a command, its window opens.
 #[derive(Parser)]
 #[command(name = "skymitt", version)]
 struct Cli {
     #[command(subcommand)]
-    command: Command,
+    command: Option<Command>,
 }
 
 #[derive(Subcommand)]
@@ -58,6 +62,9 @@ enum Command {
     },
     /// Tries the microphone: shows one sentence that you say.
     Listen,
+    /// Click the cloud and speak: Codex or Gemini does what you say. With --to,
+    /// your words are typed into an AI app instead.
+    Talk(talk::Args),
     /// Lists the open windows that the agent could switch to.
     Windows,
     /// Plays a demo of the agent's cursor. Clicks and types nothing.
@@ -71,7 +78,10 @@ fn settings_folder() -> Result<PathBuf, &'static str> {
 }
 
 fn main() -> ExitCode {
-    let result: Result<(), Box<dyn Error>> = match Cli::parse().command {
+    let Some(command) = Cli::parse().command else {
+        return window::run();
+    };
+    let result: Result<(), Box<dyn Error>> = match command {
         Command::Snapshot(args) => snapshot::run(&args).map_err(Into::into),
         Command::Apps(args) => apps::run(&args),
         Command::Ask(args) => ask::run(&args),
@@ -81,6 +91,7 @@ fn main() -> ExitCode {
         Command::Mcp => mcp::run(),
         Command::SetKey { words } => listen::save_key(&words),
         Command::Listen => listen::run(),
+        Command::Talk(args) => talk::run(&args),
         Command::Windows => windows_list::run(),
     };
     match result {
