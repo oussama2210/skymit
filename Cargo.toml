@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+repository = "https://github.com/oussama2210/skymit"
+publish = false
+
+[workspace.dependencies]
+skymitt-brain = { path = "crates/brain" }
+skymitt-core = { path = "crates/core" }
+skymitt-platform-win = { path = "crates/platform-win" }
+skymitt-safety = { path = "crates/safety" }
+skymitt-ui = { path = "crates/ui" }
+
+# `platform-win` does not inherit these, because it is the only crate that may
+# use `unsafe`. Keep its own list in step with this one.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "deny"

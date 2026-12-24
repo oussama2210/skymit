@@ -1,0 +1,6 @@
+/target
+.env
+*.log
+.claude/settings.local.json
+/.dev
+/.dev-folder
