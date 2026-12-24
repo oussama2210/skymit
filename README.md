@@ -159,15 +159,14 @@ Say "close yourself" and it leaves. The same works in a terminal, from the folde
 ## How it works
 
 ```mermaid
-flowchart LR
-    You(["You speak or type"]) --> AI["Your AI<br/>Gemini, Codex, Claude Code"]
-    AI -->|"one step per line"| Gate{"Safety gate<br/>in Rust"}
-    Gate -->|"allowed"| Hands["Hands<br/>mouse, keys, scripts"]
-    Gate -->|"deletes something"| Ask(["Asks you"])
-    Gate -->|"password, card,<br/>administrator"| No["Refused"]
+flowchart TD
+    You(["You speak or type"]) --> AI["<b>Your AI</b><br/>Gemini, Codex or Claude Code"]
+    AI -->|"one step per line"| Gate{"<b>Safety gate</b><br/>in Rust"}
+    Gate -->|"allowed"| Hands["<b>Hands</b><br/>mouse, keys, scripts"]
+    Gate -->|"deletes"| Ask(["Asks you first"])
+    Gate -->|"password, card"| No["Refused"]
     Ask -->|"yes"| Hands
-    Hands --> Apps["Your apps"]
-    Apps --> Eyes["Eyes<br/>names, places, pictures"]
+    Hands --> Eyes["<b>Eyes</b><br/>did it work? what changed?"]
     Eyes -->|"only what changed"| AI
 ```
 
