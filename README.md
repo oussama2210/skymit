@@ -21,9 +21,9 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/launch-video.mp4"><img src="docs/media/launch-preview.gif" alt="Skymitt finds an email, fixes a button in code and cuts a video" width="820"></a>
+  <a href="docs/media/launch-video.mp4?raw=true"><img src="docs/media/launch-preview.gif" alt="Skymitt finds an email, fixes a button in code and cuts a video" width="820"></a>
   <br>
-  <a href="docs/media/launch-video.mp4"><b>▶ Watch the launch video</b></a> (1:20, with sound)
+  <a href="docs/media/launch-video.mp4?raw=true"><b>▶ Get the launch video</b></a> (1:20, with sound, 9 MB)
   <br>
   <sub>The apps and results are real. A script did the steps for the video, and they are shortened. The voices are AI. <a href="docs/media/sources.md">Sources</a></sub>
 </p>
