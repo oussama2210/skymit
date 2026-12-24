@@ -1,0 +1,29 @@
+[advisories]
+yanked = "deny"
+
+[licenses]
+# BSL-1.0 is the Boost licence, for the clipboard in our window. It asks for
+# nothing when only the program is given to people.
+allow = ["Apache-2.0", "MIT", "BSD-3-Clause", "BSL-1.0", "ISC", "Unicode-3.0", "Zlib"]
+private = { ignore = true }
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+# Architecture rules from docs/architecture.md. `wrappers` lists who may depend on a crate directly.
+deny = [
+    { crate = "reqwest", wrappers = ["skymitt-brain"] },
+    # `accesskit_windows` lets screen readers read our window.
+    { crate = "windows", wrappers = ["skymitt-platform-win", "accesskit_windows"] },
+    { crate = "skymitt-safety", wrappers = ["skymitt-app"] },
+    { crate = "skymitt-brain", wrappers = ["skymitt-app"] },
+    { crate = "skymitt-platform-win", wrappers = ["skymitt-app"] },
+    { crate = "skymitt-ui", wrappers = ["skymitt-app"] },
+    { crate = "eframe", wrappers = ["skymitt-ui"] },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

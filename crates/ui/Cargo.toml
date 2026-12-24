@@ -1,0 +1,21 @@
+[package]
+name = "skymitt-ui"
+description = "The window for the first start, the keys and the choices"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Without its own fonts: the window uses Segoe UI,
+# which every Windows has. OpenGL, because the other way is several times larger.
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "glow"] }
+
+[lints]
+workspace = true
+
+# A test opens the window on its own thread. `eframe` brings it anyway.
+[target.'cfg(windows)'.dev-dependencies]
+winit = { version = "0.30", default-features = false }

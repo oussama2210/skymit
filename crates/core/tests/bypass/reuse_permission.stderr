@@ -1,0 +1,23 @@
+error[E0308]: mismatched types
+ --> tests/bypass/reuse_permission.rs:7:5
+  |
+6 | fn copy(action: &AuthorizedAction) -> AuthorizedAction {
+  |                                       ---------------- expected `AuthorizedAction` because of return type
+7 |     action.clone()
+  |     ^^^^^^^^^^^^^^ expected `AuthorizedAction`, found `&AuthorizedAction`
+  |
+note: `AuthorizedAction` does not implement `Clone`, so `&AuthorizedAction` was cloned instead
+ --> tests/bypass/reuse_permission.rs:7:5
+  |
+7 |     action.clone()
+  |     ^^^^^^
+
+error[E0382]: use of moved value: `action`
+  --> tests/bypass/reuse_permission.rs:12:13
+   |
+10 | fn twice(action: AuthorizedAction) {
+   |          ------ move occurs because `action` has type `AuthorizedAction`, which does not implement the `Copy` trait
+11 |     let _ = action.begin(Instant::now());
+   |             ------ value moved here
+12 |     let _ = action.begin(Instant::now());
+   |             ^^^^^^ value used here after move

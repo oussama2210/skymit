@@ -1,0 +1,15 @@
+error: cannot construct `AuthorizedAction` with struct literal syntax due to private fields
+ --> tests/bypass/build_permission.rs:5:5
+  |
+5 |     AuthorizedAction {
+  |     ^^^^^^^^^^^^^^^^
+6 |         start_before: std::time::Instant::now(),
+  |         --------------------------------------- private field
+  |
+  = note: ...and other private field `grant` that was not provided
+
+error: cannot construct `ActionInProgress` with struct literal syntax due to private fields
+  --> tests/bypass/build_permission.rs:11:5
+   |
+11 |     ActionInProgress {}
+   |     ^^^^^^^^^^^^^^^^

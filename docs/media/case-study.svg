@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="The same task, typing and pasting. Typing: 302 seconds of thinking and 34 seconds of work, 336 in total. Pasting: 66 and 11 seconds, 77 in total." font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="759" height="269" rx="12" fill="#ffffff" stroke="#d5dee3"/>
+  <text x="28" y="40" font-size="18" font-weight="600" fill="#0a222d">The same task, more than four times faster</text>
+  <text x="28" y="62" font-size="13" fill="#4d626c">Wikipedia and Notepad with Codex, one run each</text>
+  <circle cx="34" cy="90" r="5" fill="#1787e8"/>
+  <text x="46" y="94.5" font-size="13" fill="#0a222d">The AI thinks</text>
+  <circle cx="150" cy="90" r="5" fill="#eb6834"/>
+  <text x="162" y="94.5" font-size="13" fill="#0a222d">Skymitt works</text>
+  <text x="112" y="141" font-size="14" text-anchor="end" fill="#0a222d">Typing</text>
+  <text x="112" y="195" font-size="14" text-anchor="end" fill="#0a222d">Pasting</text>
+  <line x1="124" y1="114" x2="124" y2="212" stroke="#c3ced4"/>
+  <rect x="124" y="124" width="452" height="24" fill="#1787e8"/>
+  <path d="M578 124h46a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-46z" fill="#eb6834"/>
+  <text x="638" y="141.5" font-size="16" font-weight="600" fill="#0a222d">336 s</text>
+  <rect x="124" y="178" width="98" height="24" fill="#1787e8"/>
+  <path d="M224 178h11.5a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-11.5z" fill="#eb6834"/>
+  <text x="250" y="195.5" font-size="16" font-weight="600" fill="#0a222d">77 s</text>
+  <text x="28" y="246" font-size="12" fill="#4d626c">Intel i5-8250U, Codex app with GPT-6 Luna (Extra High), December 22, 2026</text>
+</svg>
