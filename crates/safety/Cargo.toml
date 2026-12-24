@@ -1,0 +1,18 @@
+[package]
+name = "skymitt-safety"
+description = "Risk rules, word lists and redaction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+skymitt-core.workspace = true
+
+[dev-dependencies]
+proptest = "1"
+
+[lints]
+workspace = true

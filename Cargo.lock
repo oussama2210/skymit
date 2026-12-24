@@ -379,6 +379,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "skymitt-safety"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "skymitt-core",
+]
+
+[[package]]
 name = "syn"
 version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
