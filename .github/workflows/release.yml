@@ -1,0 +1,53 @@
+# Builds the download from a tag such as v0.1.0, in the same way as setup.ps1 does
+# on the computer of a user.
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: powershell -ExecutionPolicy Bypass -File setup.ps1 -NoConnect -NoShortcut
+
+      - name: Pack
+        run: |
+          $ErrorActionPreference = 'Stop'
+          . ./dev.ps1
+          if ((.dev/bin/skymitt.exe --version) -notlike "* $("$env:GITHUB_REF_NAME".TrimStart('v'))") {
+              throw "The version in Cargo.toml is not $env:GITHUB_REF_NAME."
+          }
+          New-Item -ItemType Directory pack | Out-Null
+          Copy-Item .dev/bin/skymitt.exe, LICENSE pack
+
+          # The licences of everything that is built in ask to be passed on.
+          $all = cargo metadata --format-version 1 --locked --filter-platform x86_64-pc-windows-gnullvm | ConvertFrom-Json
+          $notices = $all.packages | Where-Object source | Sort-Object name | ForEach-Object {
+              "=== $($_.name) $($_.version) ($($_.license)) $($_.repository)"
+              Get-ChildItem (Split-Path $_.manifest_path) -File |
+                  Where-Object Name -match '^(LICEN[CS]E|COPYING|COPYRIGHT|NOTICE|UNLICENSE)' |
+                  ForEach-Object { ''; Get-Content $_.FullName -Raw }
+              ''
+          }
+          @('Skymitt is built with Rust and these crates.', '') + $notices | Set-Content pack/THIRD-PARTY-LICENSES.txt
+
+          Compress-Archive pack/* skymitt-windows-x64.zip
+          "$((Get-FileHash skymitt-windows-x64.zip).Hash.ToLower())  skymitt-windows-x64.zip" | Set-Content SHA256SUMS
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: skymitt-windows-x64.zip
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" skymitt-windows-x64.zip SHA256SUMS --title "Skymitt $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md
