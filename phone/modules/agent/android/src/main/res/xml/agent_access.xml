@@ -1,0 +1,12 @@
+<!-- isAccessibilityTool is false on purpose: that word is for apps that help disabled people. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeWindowsChanged|typeViewScrolled|typeViewTextChanged|typeViewClicked"
+  android:accessibilityFeedbackType="feedbackGeneric"
+  android:accessibilityFlags="flagRetrieveInteractiveWindows|flagReportViewIds|flagInputMethodEditor|flagRequestFilterKeyEvents"
+  android:canPerformGestures="true"
+  android:canRequestFilterKeyEvents="true"
+  android:canRetrieveWindowContent="true"
+  android:canTakeScreenshot="true"
+  android:description="@string/agent_about"
+  android:isAccessibilityTool="false"
+  android:notificationTimeout="30" />
