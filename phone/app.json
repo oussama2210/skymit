@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Skymitt",
+    "slug": "skymitt-phone",
+    "version": "0.1.0",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "dev.skymitt.phone",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-front.png",
+        "monochromeImage": "./assets/icon-one-color.png",
+        "backgroundColor": "#1787e8"
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 33,
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "buildToolsVersion": "36.0.0",
+            "buildArchs": [
+              "arm64-v8a"
+            ]
+          },
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ],
+      "./plugins/android-build",
+      "./plugins/start-screen"
+    ],
+    "ios": {
+      "bundleIdentifier": "dev.skymitt.phone",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Skymitt listens after you tap the cloud, until you end the talk. It sends your voice to Google with your own key.",
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "icon": "./assets/icon.png"
+  }
+}

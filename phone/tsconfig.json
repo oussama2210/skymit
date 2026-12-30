@@ -1,0 +1,1 @@
+{ "extends": "expo/tsconfig.base", "compilerOptions": { "strict": true }, "exclude": ["reference", "node_modules", "android", ".cache"] }
