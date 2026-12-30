@@ -7,10 +7,12 @@ import { askToHear } from './hearing';
 import { Appear, Button, Glass, Heading, SKY, Title, useColors, Words } from './look';
 import { texts } from './texts';
 
+const isIphone = Platform.OS === 'ios';
+
 /** One step after the other. What is done gets out of the way. */
 export function Setup({ setup, canHear, refresh }: { setup: Facts; canHear: boolean; refresh: () => void }) {
   const steps = [
-    ...(Platform.OS === 'android' ? [{ name: texts.access, isDone: setup.isAllowed, page: <Access /> }] : []),
+    ...(!isIphone ? [{ name: texts.access, isDone: setup.isAllowed, page: <Access /> }] : []),
     { name: texts.microphone, isDone: canHear, page: <Microphone refresh={refresh} /> },
     { name: texts.key, isDone: setup.hasKey, page: <Key refresh={refresh} /> },
   ];
@@ -20,7 +22,7 @@ export function Setup({ setup, canHear, refresh }: { setup: Facts; canHear: bool
       <View style={{ alignItems: 'center', gap: 6 }}>
         <BigCloud side={150} />
         <Title>{texts.hello}</Title>
-        <Words isCentered>{texts.setupHint}</Words>
+        <Words isCentered>{isIphone ? texts.iphoneSetupHint : texts.setupHint}</Words>
       </View>
       <View style={styles.progress}>
         {steps.map((step, i) => (
@@ -35,7 +37,7 @@ export function Setup({ setup, canHear, refresh }: { setup: Facts; canHear: bool
           </Glass>
         </Appear>
       )}
-      <Words>{Platform.OS === 'ios' ? texts.iphone : texts.about}</Words>
+      <Words>{isIphone ? `${texts.iphoneAbout} ${texts.iphone}` : texts.about}</Words>
     </ScrollView>
   );
 }
@@ -63,7 +65,7 @@ function Access() {
 function Microphone({ refresh }: { refresh: () => void }) {
   return (
     <>
-      <Words>{texts.microphoneWhy}</Words>
+      <Words>{isIphone ? texts.iphoneMicrophoneWhy : texts.microphoneWhy}</Words>
       <Button text={texts.allow} onPress={() => askToHear().then(refresh)} />
     </>
   );

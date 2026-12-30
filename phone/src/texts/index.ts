@@ -71,6 +71,11 @@ const english = {
   testButton: 'What do you see?',
   done: 'Done',
   iphone: 'On iPhone it can only talk with you and open web pages so far. iOS does not let apps touch other apps.',
+  iphoneSetupHint: 'Two short steps, and then you just talk.',
+  iphoneAbout: 'It sends your voice, and what you type, to Google, with your own key.',
+  iphoneMicrophoneWhy:
+    'It listens only after you tap the cloud, and until you end the talk. The orange dot of your iPhone always shows it.',
+  iphoneIdeas: ['Open wikipedia.org', 'Tell me a short story', 'Help me plan dinner'],
 };
 
 const french: typeof english = {
@@ -144,6 +149,11 @@ const french: typeof english = {
   testButton: 'Que vois-tu ?',
   done: 'Terminé',
   iphone: 'Sur iPhone, il peut seulement parler avec toi et ouvrir des pages web pour l’instant. iOS ne laisse pas une appli toucher aux autres.',
+  iphoneSetupHint: 'Deux petites étapes, et après tu parles, c’est tout.',
+  iphoneAbout: 'Il envoie à Google, avec ta propre clé, ta voix et ce que tu écris.',
+  iphoneMicrophoneWhy:
+    'Il écoute seulement après un appui sur le nuage, et jusqu’à ce que tu termines. Le point orange de ton iPhone le montre toujours.',
+  iphoneIdeas: ['Ouvre wikipedia.org', 'Raconte-moi une petite histoire', 'Aide-moi à prévoir le dîner'],
 };
 
 const language = I18nManager.getConstants().localeIdentifier ?? 'en';

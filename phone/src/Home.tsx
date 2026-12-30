@@ -84,7 +84,7 @@ export function Home({ state, refresh, onSettings }: { state: State; refresh: ()
 
         {!isBusy && !hasTalk && (
           <View style={styles.ideas}>
-            {texts.ideas.map((idea, i) => (
+            {(Platform.OS === 'ios' ? texts.iphoneIdeas : texts.ideas).map((idea, i) => (
               <Appear key={idea} delay={120 + i * 80}>
                 <Idea text={idea} onPress={() => run(() => Agent.ask(idea))} />
               </Appear>
