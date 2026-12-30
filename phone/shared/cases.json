@@ -1,0 +1,46 @@
+{
+  "deletes": {
+    "yes": [
+      "Delete", "DELETE", "delete_photo", "deletePhoto", "D E L E T E", "Move to trash", "Remove from list",
+      "Uninstall", "Clear data", "Supprimer", "Supprimer définitivement", "Effacer l’historique",
+      "Vider la corbeille", "Désinstaller", "Dele\u200bte", "D\u0435lete"
+    ],
+    "no": [
+      "Save", "Send", "Pay now", "Buy", "Share", "Call", "Clear", "Effacer", "Undeleted scenes",
+      "Envoyer", "Payer", "Add alarm", "Selected", ""
+    ]
+  },
+  "secretField": {
+    "yes": ["Password", "Enter your PIN", "Card number", "Mot de passe", "Numéro de carte", "CVV", "IBAN"],
+    "no": ["Search", "Message", "Opinion", "Spinning", "Hour", "Phone number", ""]
+  },
+  "showsSecret": {
+    "yes": [
+      "4242 4242 4242 4242", "Card: 4242-4242-4242-4242, valid until 12/30", "378282246310005",
+      "IBAN GB82 WEST 1234 5698 7654 32", "FR1420041010050500013M02606", "Password: hunter2",
+      "The password is: Tr0ub4dor&3", "Le mot de passe est : Soleil!42", "Votre mot de passe : Soleil!42",
+      "Your verification code is 493021", "Code de vérification : 493021", "PIN: 0000"
+    ],
+    "no": [
+      "", "Password", "Mot de passe oublié ?", "Password: required", "Forgot your password? It is easy to change",
+      "4242 4242 4242 4241", "Order 1234567890123", "Call 06 12 34 56 78", "2026-12-21 13:59:30",
+      "0000000000000000", "Shopping: 3 items", "Spin: 100", "This password is weak"
+    ]
+  },
+  "answer": {
+    "yes": ["Yes, do it.", "yes go ahead", "Yes, I'm sure!", "Oui, vas-y.", "Oui, je suis sûr"],
+    "no": [
+      "No.", "Don't send it", "Do not delete it", "please don't go ahead", "no, yes do it", "Non", "Ne le fais pas",
+      "Stop", "Annule", "wait"
+    ],
+    "unclear": ["yes", "oui", "ok", "send it", "delete it", "so I said yes do it and he left", ""]
+  },
+  "stop": {
+    "yes": ["Stop.", "stop it!", "Arrête", "Arrête-toi !"],
+    "no": ["Stop the music.", "Where is the bus stop?", "", "no"]
+  },
+  "end": {
+    "yes": ["Goodbye.", "Bye!", "That’s all, thank you.", "Stop listening", "Au revoir !", "C’est tout, merci."],
+    "no": ["Stop", "Say goodbye to Anna", "That is all I want to know about cats", "Is that all?", "Thanks", ""]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "delete": [
+    "delete", "remove", "erase", "wipe", "trash", "move to bin", "clear all", "clear data", "clear storage",
+    "clear history", "clear browsing data", "empty recycle bin", "empty bin", "uninstall", "factory reset",
+    "erase all data", "destroy", "purge", "format sd card",
+    "supprimer", "supprimez", "supprime", "suppression", "effacer tout", "effacer l historique",
+    "effacer les donnees", "effacer definitivement", "effacer le", "effacer la", "effacer les", "effacer ce",
+    "effacer cet", "effacer cette", "effacer ces", "effacez tout", "effacez l historique", "effacez les donnees",
+    "effacez definitivement", "effacez le", "effacez la", "effacez les", "effacez ce", "effacez cet",
+    "effacez cette", "effacez ces", "efface tout", "tout effacer", "retirer", "enlever", "vider", "videz",
+    "la corbeille", "desinstaller", "reinitialiser", "detruire", "formater"
+  ],
+  "secretField": [
+    "password", "passcode", "passphrase", "pin", "mot de passe", "code secret", "card number", "credit card",
+    "debit card", "cvv", "cvc", "security code", "one time code", "verification code", "iban",
+    "numero de carte", "numero de la carte", "carte bancaire", "carte de credit", "cryptogramme",
+    "code de verification", "code de securite"
+  ],
+  "beforeSecret": [
+    "password", "passcode", "passphrase", "mot de passe", "code secret", "pin", "cvv", "cvc", "security code",
+    "verification code", "one-time code", "recovery code", "code de verification", "code de securite",
+    "code de recuperation"
+  ],
+  "yes": [
+    "yes do it", "yes doit", "yes go ahead", "yes i am sure", "yes i m sure", "yes im sure",
+    "oui fais le", "oui vas y", "oui allez y", "oui je confirme", "oui je suis sur", "oui je suis sure"
+  ],
+  "no": [
+    "no", "nope", "not", "don", "dont", "never", "stop", "cancel", "wait", "non", "pas", "ne", "jamais",
+    "annule", "annuler", "attends", "attendez", "arrete", "arretez"
+  ],
+  "stop": [
+    "stop", "stop it", "stop now", "stop stop", "please stop", "arrete", "arrete toi", "arretez"
+  ],
+  "end": [
+    "bye", "bye bye", "goodbye", "good bye", "that is all", "that s all", "thats all", "that is all thanks",
+    "that s all thanks", "that is all thank you", "that s all thank you", "stop listening", "end the talk",
+    "au revoir", "c est tout", "c est tout merci", "merci c est tout", "a bientot", "arrete d ecouter",
+    "termine la discussion"
+  ]
+}
