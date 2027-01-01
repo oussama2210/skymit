@@ -71,7 +71,7 @@ jobs:
           pattern: skymitt-*
           path: files
           merge-multiple: true
-      - run: sha256sum * | tee SHA256SUMS
+      - run: sha256sum skymitt-* THIRD-PARTY-* | tee SHA256SUMS
         working-directory: files
       - uses: actions/attest-build-provenance@v4
         with:
