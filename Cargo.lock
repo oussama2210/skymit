@@ -2780,7 +2780,7 @@ dependencies = [
 
 [[package]]
 name = "skymitt-app"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "data-encoding",
@@ -2794,7 +2794,7 @@ dependencies = [
 
 [[package]]
 name = "skymitt-brain"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "data-encoding",
  "native-tls",
@@ -2806,7 +2806,7 @@ dependencies = [
 
 [[package]]
 name = "skymitt-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "proptest",
  "thiserror 2.0.21",
@@ -2815,7 +2815,7 @@ dependencies = [
 
 [[package]]
 name = "skymitt-platform-win"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "skymitt-core",
  "thiserror 2.0.21",
@@ -2826,7 +2826,7 @@ dependencies = [
 
 [[package]]
 name = "skymitt-safety"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "proptest",
  "skymitt-core",
@@ -2834,7 +2834,7 @@ dependencies = [
 
 [[package]]
 name = "skymitt-ui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "eframe",
  "winit",

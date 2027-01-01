@@ -1,27 +1,29 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/oussama2210/skymit/main/docs/media/launch-preview.gif" alt="Skymitt finds an email, fixes a button in code and cuts a video" width="720">
+  <img src="https://raw.githubusercontent.com/oussama2210/skymit/main/docs/media/phone-preview.gif" alt="Skymitt sets a timer and answers a message on a phone while the hands of the user are busy" width="720">
 </p>
 
-The first public version of Skymitt, a helping hand for your Windows PC. Say what you want. It sees your screen, moves the pointer and does it, with the AI you already have.
+Skymitt comes to your phone. Say what you want. It reads the screen, taps and types in the apps you have, and tells you when it is done.
 
 ## Install
 
-- **Download:** get `skymitt-windows-x64.zip` below, unpack it and open `skymitt.exe`. It is not signed yet, so Windows may warn you the first time.
-- **One line in PowerShell:** `irm https://raw.githubusercontent.com/oussama2210/skymit/main/install.ps1 | iex`
-- **With your AI agent, or from source:** see the [README](https://github.com/oussama2210/skymit#install).
+| | Download | Then |
+|---|---|---|
+| **Windows** 10 and 11 | `skymitt-windows-x64.zip` | unpack it and open `skymitt.exe`, or use [one line in PowerShell](https://github.com/oussama2210/skymit#windows) |
+| **Android** 13 and newer | `skymitt-android.apk` | `adb install -r skymitt-android.apk`, then [the settings for your brand](https://github.com/oussama2210/skymit/blob/main/phone/README.md#settings-for-your-phone-brand) |
+| **iPhone**, experimental | `skymitt-iphone-unsigned.ipa` | [sign it with your own Apple Account](https://github.com/oussama2210/skymit/blob/main/phone/README.md#install-on-an-iphone) |
 
-You need Windows 10 (version 2004 or newer) or 11 on a 64-bit Intel or AMD computer.
+## New
 
-## What is in it
+- **The Android app.** It talks with you, works in other apps, or only shows you where to tap. Keep a task that worked, and the next time it runs without the AI.
+- **A first iPhone app.** It talks with you and opens web pages. It cannot tap in other apps, because iOS has no official way for that.
+- **One release for all.** GitHub builds Windows, Android and iPhone from the same code.
 
-- A window to choose Gemini or Codex, save your keys and press Start.
-- Speaking to it, also while it works: "no, the other one", or "stop".
-- `skymitt mcp`, for Claude Code, Codex and other AI programs.
-- A safety gate in Rust: it asks before it deletes, and refuses password fields, card fields and administrator windows.
-- Ctrl+C stops it at once.
+The Windows program works as in 0.1.0.
 
 ## Good to know
 
 - It does **not** ask before it sends, pays or closes something. Watch what it does.
-- What it sees on your screen goes to the AI service that you choose.
-- Deepgram, ElevenLabs and the Adobe scripts were tested only with stand-ins.
+- What it sees on your screen, and your voice, go to the AI service that you choose. On the phone that is Google.
+- **Android:** we tried it on a virtual phone with Android 13, and an earlier build on a Samsung Galaxy A22. The file is signed with a public test key, so take it only from this page.
+- **iPhone:** nobody has tried it on a real iPhone yet. It opens in Apple's simulator.
+- **Check a file:** `gh attestation verify <file> --repo oussama2210/skymit` shows that GitHub built it from this code.

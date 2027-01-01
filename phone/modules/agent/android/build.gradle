@@ -4,13 +4,13 @@ plugins {
 }
 
 group = 'dev.skymitt'
-version = '0.1.0'
+version = '0.2.0'
 
 android {
   namespace "dev.skymitt.agent"
   defaultConfig {
     versionCode 1
-    versionName "0.1.0"
+    versionName "0.2.0"
   }
   sourceSets {
     // The word lists and test cases are the same on iPhone.
