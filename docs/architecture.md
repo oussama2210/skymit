@@ -1,6 +1,8 @@
 # Architecture
 
-Skymitt is one Windows program, written in Rust. It turns the steps of an AI into clicks and keys, and it decides by itself which steps are allowed.
+This page is about Skymitt for Windows. The phone app in the folder `phone` is built in the same way, with Kotlin and Swift, and has [a picture of its own](../phone/README.md#architecture).
+
+Skymitt for Windows is one program, written in Rust. It turns the steps of an AI into clicks and keys, and it decides by itself which steps are allowed.
 
 - [One step, from start to end](#one-step-from-start-to-end)
 - [The crates](#the-crates)
