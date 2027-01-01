@@ -1,0 +1,115 @@
+# Tests and builds the phone app. A release uses it too. The PC program has its own
+# checks in ci.yml.
+name: phone
+on:
+  push:
+    branches: ["**"]
+    paths: ["phone/**", ".github/workflows/phone.yml"]
+  pull_request:
+    paths: ["phone/**", ".github/workflows/phone.yml"]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: phone
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: phone/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+          cache-dependency-path: phone/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npx expo prebuild --platform android --no-install
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.13113456" "cmake;3.22.1" > /dev/null
+      - run: ./gradlew :agent:testDebugUnitTest assembleRelease
+        working-directory: phone/android
+      # It is signed with the public test key of the template, see plugins/android-build.js.
+      - name: Check the signature
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk skymitt-android.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs skymitt-android.apk
+      - run: node licenses.js > THIRD-PARTY-LICENSES-phone.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: skymitt-android
+          path: |
+            phone/skymitt-android.apk
+            phone/THIRD-PARTY-LICENSES-phone.txt
+          if-no-files-found: error
+
+  iphone:
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        # The simulator is slow to start on GitHub, so it does not hold up a release.
+        sdk: ${{ fromJSON(github.ref_type == 'tag' && '["iphoneos"]' || '["iphoneos","iphonesimulator"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: phone/package-lock.json
+      - run: swift test
+        if: matrix.sdk == 'iphonesimulator'
+        working-directory: phone/modules/agent/ios
+      - run: npm ci
+      - run: npx expo prebuild --platform ios
+
+      # Without a signature, because that needs a paid Apple account. Each user signs it alone.
+      - name: Build for an iPhone
+        if: matrix.sdk == 'iphoneos'
+        working-directory: phone/ios
+        run: |
+          xcodebuild -quiet -workspace Skymitt.xcworkspace -scheme Skymitt -configuration Release \
+            -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Skymitt.app Payload
+          zip -qry ../skymitt-iphone-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v7
+        if: matrix.sdk == 'iphoneos'
+        with:
+          name: skymitt-iphone
+          path: phone/skymitt-iphone-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Build for the simulator
+        if: matrix.sdk == 'iphonesimulator'
+        working-directory: phone/ios
+        run: |
+          xcodebuild -quiet -workspace Skymitt.xcworkspace -scheme Skymitt -configuration Release \
+            -sdk iphonesimulator -derivedDataPath build ARCHS=arm64 build
+      - name: See whether it opens, and stays open
+        if: matrix.sdk == 'iphonesimulator'
+        timeout-minutes: 25
+        run: |
+          phone=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$phone"
+          xcrun simctl bootstatus "$phone" > /dev/null
+          xcrun simctl install "$phone" ios/build/Build/Products/Release-iphonesimulator/Skymitt.app
+          app=$(xcrun simctl launch "$phone" dev.skymitt.phone | awk '{ print $2 }')
+          sleep 30
+          xcrun simctl io "$phone" screenshot iphone.png
+          kill -0 "$app"
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.sdk == 'iphonesimulator'
+        with:
+          name: iphone-simulator
+          path: phone/iphone.png
