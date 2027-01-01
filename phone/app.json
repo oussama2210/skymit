@@ -42,6 +42,7 @@
           }
         }
       ],
+      "./plugins/version",
       "./plugins/android-build",
       "./plugins/start-screen"
     ],
