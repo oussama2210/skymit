@@ -13,7 +13,10 @@
 | Terminal letters | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | SIL Open Font License 1.1 |
 | Other letters | Segoe UI, as on every Windows computer | Part of Windows. Only seen in the video, not included |
 | Movement | [GSAP](https://gsap.com) 3.14.2 | [GSAP Standard License](https://gsap.com/standard-license). Not included |
+| The cloud of the phone (`phone-cloud.png`) | Drawn in code, with the shapes and texts of the app. Not a screenshot | Ours |
 | Way of building it | Inspired by [HyperFrames](https://github.com/heygen-com/hyperframes). None of its pictures, sounds or music | Apache 2.0. Not included |
+
+The video and the screenshots of the phone have [a page of their own](phone-sources.md).
 
 ## What is real, and what is not
 
