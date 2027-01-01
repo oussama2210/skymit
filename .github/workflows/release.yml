@@ -1,17 +1,29 @@
-# Builds the download from a tag such as v0.1.0, in the same way as setup.ps1 does
-# on the computer of a user.
+# Builds all downloads from a tag such as v0.2.0: Windows in the same way as setup.ps1
+# does on the computer of a user, and both phones as phone.yml does for each change.
 name: release
 on:
   push:
     tags: ["v*"]
 
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
 
 jobs:
-  release:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare the tag with both versions
+        run: |
+          grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+          test "$(jq -r .expo.version phone/app.json)" = "${GITHUB_REF_NAME#v}"
+
+  phone:
+    needs: version
+    uses: ./.github/workflows/phone.yml
+
+  windows:
+    needs: version
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,9 +35,6 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           . ./dev.ps1
-          if ((.dev/bin/skymitt.exe --version) -notlike "* $("$env:GITHUB_REF_NAME".TrimStart('v'))") {
-              throw "The version in Cargo.toml is not $env:GITHUB_REF_NAME."
-          }
           New-Item -ItemType Directory pack | Out-Null
           Copy-Item .dev/bin/skymitt.exe, LICENSE pack
 
@@ -41,13 +50,32 @@ jobs:
           @('Skymitt is built with Rust and these crates.', '') + $notices | Set-Content pack/THIRD-PARTY-LICENSES.txt
 
           Compress-Archive pack/* skymitt-windows-x64.zip
-          "$((Get-FileHash skymitt-windows-x64.zip).Hash.ToLower())  skymitt-windows-x64.zip" | Set-Content SHA256SUMS
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: skymitt-windows
+          path: skymitt-windows-x64.zip
+          if-no-files-found: error
+
+  publish:
+    needs: [phone, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: skymitt-*
+          path: files
+          merge-multiple: true
+      - run: sha256sum * | tee SHA256SUMS
+        working-directory: files
       - uses: actions/attest-build-provenance@v4
         with:
-          subject-path: skymitt-windows-x64.zip
-
-      - name: Publish
-        env:
+          subject-checksums: files/SHA256SUMS
+      - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$env:GITHUB_REF_NAME" skymitt-windows-x64.zip SHA256SUMS --title "Skymitt $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md
+        run: gh release create "$GITHUB_REF_NAME" files/* --title "Skymitt $GITHUB_REF_NAME" --notes-file .github/release-notes.md
